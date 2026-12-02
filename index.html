@@ -280,7 +280,7 @@
         <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(26px,3.4vw,38px);line-height:1.02;margin:0 0 16px">Sales, design &amp; installation</h3>
         <p style="font-size:16px;font-weight:300;line-height:1.65;color:rgba(240,240,234,0.72);margin:0 0 12px;text-wrap:pretty">Want your own simulator at home or for your business? Our parent company designs and builds custom golf simulator rooms nationwide.</p>
         <p style="font-size:14px;font-weight:300;line-height:1.6;color:rgba(240,240,234,0.5);margin:0 0 32px">Everything from a single garage bay to multi-bay commercial builds.</p>
-        <a class="hv10" href="https://launchhouse.golf" target="_blank" rel="noopener" style="margin-top:auto;align-self:flex-start;border:1px solid rgba(240,240,234,0.4);color:#f0f0ea;font-weight:600;font-size:14px;letter-spacing:0.16em;text-transform:uppercase;padding:16px 30px;border-radius:2px">Visit Launch House Golf</a>
+        <a class="hv10" href="https://launchhouse.golf/?utm_source=irvine_studio&amp;utm_medium=referral&amp;utm_campaign=irvine_studio&amp;utm_content=visit_button" data-lh-link target="_blank" rel="noopener" style="margin-top:auto;align-self:flex-start;border:1px solid rgba(240,240,234,0.4);color:#f0f0ea;font-weight:600;font-size:14px;letter-spacing:0.16em;text-transform:uppercase;padding:16px 30px;border-radius:2px">Visit Launch House Golf</a>
       </div>
     </div>
   </section>
@@ -457,7 +457,7 @@
       </div>
       <div style="display:flex;flex-direction:column;gap:12px">
         <span style="font-size:12px;font-weight:500;letter-spacing:0.24em;text-transform:uppercase;color:rgba(240,240,234,0.4)">Part of</span>
-        <a href="https://launchhouse.golf" target="_blank" rel="noopener" style="font-size:15px;letter-spacing:0.08em;text-transform:uppercase;color:#b87333">Launch House Golf</a>
+        <a href="https://launchhouse.golf/?utm_source=irvine_studio&amp;utm_medium=referral&amp;utm_campaign=irvine_studio&amp;utm_content=footer" data-lh-link target="_blank" rel="noopener" style="font-size:15px;letter-spacing:0.08em;text-transform:uppercase;color:#b87333">Launch House Golf</a>
         <span style="font-size:13px;font-weight:300;color:rgba(240,240,234,0.5)">Simulator sales, design &amp; installation nationwide</span>
       </div>
     </div>
@@ -486,6 +486,17 @@
   window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('resize',onScroll);
   update();
+})();
+</script>
+<script>
+// Links to launchhouse.golf carry utm tags so leads in HubSpot show this site, the link used
+// (utm_content) and where this visitor found the studio site (utm_term, e.g. google.com or direct).
+(function(){
+  var from='direct';
+  try{ if(document.referrer){ var h=new URL(document.referrer).hostname.replace(/^www\./,''); if(h && h!==location.hostname) from=h; } }catch(e){}
+  document.querySelectorAll('a[data-lh-link]').forEach(function(a){
+    try{ var u=new URL(a.href); u.searchParams.set('utm_term',from); a.href=u.toString(); }catch(e){}
+  });
 })();
 </script>
 </body>
